@@ -699,3 +699,12 @@ h2 em, .contact__title .accent, .hero__rotator .prompt {
 .cur.is-view .cur__ring span { opacity: 1; transition-delay: .12s; }
 .cur.is-text .cur__ring { width: 0; height: 0; opacity: 0; }
 .cur.is-down .cur__ring { width: 24px; height: 24px; background: rgba(6,182,212,.4); }
+
+/* étude de cas dans la fiche projet */
+.modal__study { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0 0 28px; padding: 24px 26px; border-radius: 18px; background: var(--tint); }
+.modal__study[hidden] { display: none; }
+.modal__study dt { font-family: var(--f-display); font-size: 19px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 6px; }
+.modal__study dd { margin: 0; font-size: 15px; line-height: 1.55; color: #475569; }
+.modal__study div:last-child dt { color: #0369a1; }
+.chips .chip-study { background: #0b2545; border-color: #0b2545; color: #fff; }
+@media (max-width: 860px) { .modal__study { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px; } }

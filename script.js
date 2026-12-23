@@ -245,7 +245,7 @@
     projects: () => PROJECTS.map((p, i) => `<span class=g>${String(i + 1).padStart(2, "0")}</span>  ${esc(p.name.padEnd(16, " "))}<span class=o>${esc(p.kicker.split(" · ")[0])}</span>`)
       .concat(["→ tape <span class=b>open &lt;nom&gt;</span> pour voir le détail"]),
     experience: () => [
-      "<span class=g>2024 → now</span>   Fondateur · Dev Full-Stack @ ARTIX",
+      "<span class=g>2024 → now</span>   Fondateur · DevOps @ ARTIX",
       "<span class=g>2024 → 2026</span>  IT Manager @ Shy Performance",
       "<span class=g>2023 → 2024</span>  Spécialiste exploitation SI @ Majorel",
       "<span class=g>2023</span>         Licence Informatique — ISM"
@@ -373,7 +373,7 @@
             <div class="card__meta">${liveBadge(p)}<span class="card__go">${arrow}</span></div>
           </div>
           <p class="card__k">${esc(p.kicker)}</p>
-          <ul class="chips chips--sm chips--logo">${tagsOf(p).slice(0, 3).map(tagHTML).join("")}</ul>
+          <ul class="chips chips--sm chips--logo">${tagsOf(p).slice(0, 3).map(tagHTML).join("")}${p.study ? '<li class="chip-study">Étude de cas</li>' : ""}</ul>
         </div>
       </article>`;
   }
@@ -410,6 +410,10 @@
     $("#mTitle").textContent = p.name;
     $("#mLead").textContent = p.short;
     const chips = (arr) => `<ul class="chips chips--logo">${arr.map(tagHTML).join("")}</ul>`;
+    $("#mStudy").hidden = !p.study;
+    $("#mStudy").innerHTML = p.study
+      ? [["Le besoin", p.study.need], ["La solution", p.study.solution], ["Le résultat", p.study.result]].map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join("")
+      : "";
     $("#mFacts").innerHTML =
       `<div><dt>Fonctionnalités</dt><dd>${chips(p.features)}</dd></div>` +
       `<div><dt>${p.stack.length ? "Stack" : "Livré"}</dt><dd>${chips(tagsOf(p))}</dd></div>`;

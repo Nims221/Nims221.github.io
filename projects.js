@@ -5,6 +5,7 @@
  * - features : 3 ou 4 points clés maximum
  * - stack : technologies réellement utilisées ([] si non renseigné → "services" est affiché)
  * - images : captures desktop dans assets/img/ (la 1re s'affiche sur l'ordinateur)
+ * - study : étude de cas optionnelle { need, solution, result }, une phrase courte chacune
  * - phone : capture mobile optionnelle (affichée sur le téléphone)
  */
 window.PROJECTS = [
@@ -13,6 +14,11 @@ window.PROJECTS = [
     kicker: "E-commerce · Mode",
     url: "https://jaguar-dakar.com/",
     short: "Boutique de mode féminine à Dakar, avec back-office complet.",
+    study: {
+      need: "Vendre sur WhatsApp sans perdre le fil du stock.",
+      solution: "Le site enregistre la commande, puis ouvre WhatsApp avec le message prêt.",
+      result: "Un stock à jour et des commandes numérotées."
+    },
     features: ["Catalogue & variantes", "Stock", "Commande WhatsApp", "Back-office"],
     stack: ["Next.js", "TypeScript", "Prisma", "MySQL"],
     images: ["assets/img/jaguar-1.webp", "assets/img/jaguar-2.webp"],
@@ -71,6 +77,11 @@ window.PROJECTS = [
     kicker: "Beauty · Shop · Academy",
     url: "",
     short: "Réservation beauté, boutique et formations sur une seule plateforme.",
+    study: {
+      need: "Gérer beauté, boutique et formations au même endroit.",
+      solution: "Un seul espace pour les rendez-vous, les commandes et les inscriptions.",
+      result: "Pas de double réservation, et des tarifs modifiables sans code."
+    },
     features: ["Réservation", "Boutique", "Academy", "Validation WhatsApp"],
     stack: ["Node.js", "MySQL", "REST API", "Docker"],
     images: ["assets/img/hope-1.webp"]
@@ -91,7 +102,7 @@ window.PROJECTS = [
     url: "",
     short: "Mode, parfums et accessoires avec commande adaptée au marché local.",
     features: ["Vêtements", "Parfums", "Accessoires", "Commande locale"],
-    stack: [],
+    services: ["UI/UX", "E-commerce", "Commande WhatsApp"], stack: [],
     images: ["assets/img/at-1.webp"]
   }
 ];
