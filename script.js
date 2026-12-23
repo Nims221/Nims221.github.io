@@ -7,7 +7,7 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(pointer: fine)").matches;
   const PROJECTS = window.PROJECTS || [];
-  const MAIL = "abdou.nimaga@ism.edu.sn";
+  const MAIL = "abdou.nimaga@artix-na.com";
   const store = {
     get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* private mode */ } }
@@ -95,6 +95,14 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   const navLinks = $$(".nav__links a");
+  const menu = $("#navLinks"), menuBtn = $("#menuBtn");
+  const setMenu = (open) => { menu.classList.toggle("is-open", open); menuBtn.setAttribute("aria-expanded", open); };
+  menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", (e) => { if (!menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); }
+  });
   const secObs = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (en.isIntersecting) navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
