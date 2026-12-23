@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.3.0">
+  <link rel="stylesheet" href="styles.css?v=6.4.0">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -126,42 +126,47 @@
           <p class="sec-sub">Ancien administrateur systèmes &amp; réseau, aujourd'hui fondateur du studio <b>ARTIX</b> à Dakar. J'écris du code en pensant à la façon dont il sera déployé et maintenu.</p>
         </header>
 
-        <div class="bento">
-          <article class="bento__card spot reveal">
-            <span class="bento__k">01 · BUILD</span>
-            <h3>Applications web</h3>
-            <p>E-commerce, back-offices, ERP, plateformes.</p>
-            <ul class="chips chips--logo">
-              <li><img src="assets/logos/react.svg" alt="" width="18" height="18">React</li>
-              <li><img src="assets/logos/nextjs.svg" alt="" width="18" height="18">Next.js</li>
-              <li><img src="assets/logos/typescript.svg" alt="" width="18" height="18">TypeScript</li>
-              <li><img src="assets/logos/php.svg" alt="" width="18" height="18">PHP</li>
-              <li><img src="assets/logos/nodejs.svg" alt="" width="18" height="18">Node.js</li>
-              <li><img src="assets/logos/mysql.svg" alt="" width="18" height="18">MySQL</li>
-            </ul>
-          </article>
-          <article class="bento__card spot reveal">
-            <span class="bento__k">02 · AUTOMATE</span>
-            <h3>Livraison continue</h3>
-            <p>Conteneurs, pipelines, tests, scans.</p>
-            <ul class="chips chips--logo">
-              <li><img src="assets/logos/docker.svg" alt="" width="18" height="18">Docker</li>
-              <li><img src="assets/logos/githubactions.svg" alt="" width="18" height="18">GitHub Actions</li>
-              <li><img src="assets/logos/ansible.svg" alt="" width="18" height="18">Ansible</li>
-              <li><img src="assets/logos/bash.svg" alt="" width="18" height="18">Bash</li>
-            </ul>
-          </article>
-          <article class="bento__card spot reveal">
-            <span class="bento__k">03 · RUN</span>
-            <h3>Infrastructure</h3>
-            <p>Systèmes, réseau, identités, supervision.</p>
-            <ul class="chips chips--logo">
-              <li><img src="assets/logos/linux.webp" alt="" width="18" height="18">Linux</li>
-              <li><img src="assets/logos/windows.svg" alt="" width="18" height="18">Windows Server</li>
-              <li><img src="assets/logos/pfsense.svg" alt="" width="18" height="18">pfSense</li>
-              <li><img src="assets/logos/grafana.svg" alt="" width="18" height="18">Grafana</li>
-            </ul>
-          </article>
+        <div class="orbit reveal" id="orbit">
+          <div class="orbit__sky" aria-hidden="true">
+            <div class="ring ring--build" data-ring="build">
+              <span class="sat" style="left:100.00%;top:50.00%"><span class="sat__in"><img src="assets/logos/react.svg" alt="" width="32" height="32"><small>React</small></span></span>
+              <span class="sat" style="left:75.00%;top:93.30%"><span class="sat__in"><img src="assets/logos/nextjs.svg" alt="" width="32" height="32"><small>Next.js</small></span></span>
+              <span class="sat" style="left:25.00%;top:93.30%"><span class="sat__in"><img src="assets/logos/typescript.svg" alt="" width="32" height="32"><small>TypeScript</small></span></span>
+              <span class="sat" style="left:0.00%;top:50.00%"><span class="sat__in"><img src="assets/logos/php.svg" alt="" width="32" height="32"><small>PHP</small></span></span>
+              <span class="sat" style="left:25.00%;top:6.70%"><span class="sat__in"><img src="assets/logos/nodejs.svg" alt="" width="32" height="32"><small>Node.js</small></span></span>
+              <span class="sat" style="left:75.00%;top:6.70%"><span class="sat__in"><img src="assets/logos/mysql.svg" alt="" width="32" height="32"><small>MySQL</small></span></span>
+            </div>
+            <div class="ring ring--automate" data-ring="automate">
+              <span class="sat" style="left:75.00%;top:93.30%"><span class="sat__in"><img src="assets/logos/docker.svg" alt="" width="32" height="32"><small>Docker</small></span></span>
+              <span class="sat" style="left:6.70%;top:75.00%"><span class="sat__in"><img src="assets/logos/githubactions.svg" alt="" width="32" height="32"><small>GitHub Actions</small></span></span>
+              <span class="sat" style="left:25.00%;top:6.70%"><span class="sat__in"><img src="assets/logos/ansible.svg" alt="" width="32" height="32"><small>Ansible</small></span></span>
+              <span class="sat" style="left:93.30%;top:25.00%"><span class="sat__in"><img src="assets/logos/bash.svg" alt="" width="32" height="32"><small>Bash</small></span></span>
+            </div>
+            <div class="ring ring--run" data-ring="run">
+              <span class="sat" style="left:96.98%;top:67.10%"><span class="sat__in"><img src="assets/logos/linux.webp" alt="" width="32" height="32"><small>Linux</small></span></span>
+              <span class="sat" style="left:32.90%;top:96.98%"><span class="sat__in"><img src="assets/logos/windows.svg" alt="" width="32" height="32"><small>Windows Server</small></span></span>
+              <span class="sat" style="left:3.02%;top:32.90%"><span class="sat__in"><img src="assets/logos/pfsense.svg" alt="" width="32" height="32"><small>pfSense</small></span></span>
+              <span class="sat" style="left:67.10%;top:3.02%"><span class="sat__in"><img src="assets/logos/grafana.svg" alt="" width="32" height="32"><small>Grafana</small></span></span>
+            </div>
+            <b class="orbit__core">AN</b>
+          </div>
+          <ul class="orbit__list">
+            <li class="dom" data-dom="build">
+              <h3><button type="button" aria-pressed="true">Applications web</button></h3>
+              <p>E-commerce, back-offices, ERP, plateformes.</p>
+              <p class="dom__tech">React, Next.js, TypeScript, PHP, Node.js, MySQL</p>
+            </li>
+            <li class="dom" data-dom="automate">
+              <h3><button type="button" aria-pressed="false">Livraison continue</button></h3>
+              <p>Conteneurs, pipelines, tests, scans.</p>
+              <p class="dom__tech">Docker, GitHub Actions, Ansible, Bash</p>
+            </li>
+            <li class="dom" data-dom="run">
+              <h3><button type="button" aria-pressed="false">Infrastructure</button></h3>
+              <p>Systèmes, réseau, identités, supervision.</p>
+              <p class="dom__tech">Linux, Windows Server, pfSense, Grafana</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -171,12 +176,12 @@
       <div class="wrap">
         <header class="sec-head reveal">
           <span class="sec-num">02 / projets</span>
-          <h2>Des produits livrés pour de <em>vrais</em> clients.</h2>
+          <h2>Des produits conçus pour de <em>vrais</em> besoins.</h2>
         </header>
       </div>
 
       <div class="showcase reveal">
-        <p class="showcase__tag"><span></span>Des marques et des produits déjà livrés<span></span></p>
+        <p class="showcase__tag"><span></span>Sites, boutiques et outils métier<span></span></p>
         <div class="stage">
           <button class="stage__item stage__item--laptop" type="button" data-open="newera" aria-label="Voir le projet NEW ERA">
             <div class="dev-laptop">
@@ -375,6 +380,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="projects.js?v=6.1.0"></script>
-  <script src="script.js?v=6.3.0"></script>
+  <script src="script.js?v=6.4.0"></script>
 </body>
 </html>

@@ -357,6 +357,8 @@
   const laptop = (src, alt, lazy) => `<div class="dev-laptop"><div class="dev-laptop__screen"><img src="${src}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ""}></div><div class="dev-laptop__base"></div></div>`;
   const phone = (src, alt, lazy) => `<div class="dev-phone"><img src="${src}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ""}></div>`;
   const tagsOf = (p) => (p.stack.length ? p.stack : p.services || []);
+  const LOGOS = { "React": "react.svg", "Next.js": "nextjs.svg", "TypeScript": "typescript.svg", "JavaScript": "javascript.svg", "PHP": "php.svg", "Node.js": "nodejs.svg", "MySQL": "mysql.svg", "Prisma": "prisma.svg", "Docker": "docker.svg", "Cloudflare": "cloudflare.svg" };
+  const tagHTML = (t) => `<li>${LOGOS[t] ? `<img src="assets/logos/${LOGOS[t]}" alt="" width="18" height="18">` : ""}${esc(t)}</li>`;
   const liveBadge = (p) => p.url ? `<span class="live">en ligne</span>` : p.status ? `<span class="live live--pilot">${esc(p.status.toLowerCase())}</span>` : "";
   function cardHTML(p) {
     return `
@@ -371,7 +373,7 @@
             <div class="card__meta">${liveBadge(p)}<span class="card__go">${arrow}</span></div>
           </div>
           <p class="card__k">${esc(p.kicker)}</p>
-          <ul class="chips chips--sm">${tagsOf(p).slice(0, 3).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          <ul class="chips chips--sm chips--logo">${tagsOf(p).slice(0, 3).map(tagHTML).join("")}</ul>
         </div>
       </article>`;
   }
@@ -407,13 +409,13 @@
     $("#mKicker").textContent = p.kicker;
     $("#mTitle").textContent = p.name;
     $("#mLead").textContent = p.short;
-    const chips = (arr) => `<ul class="chips">${arr.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`;
+    const chips = (arr) => `<ul class="chips chips--logo">${arr.map(tagHTML).join("")}</ul>`;
     $("#mFacts").innerHTML =
       `<div><dt>Fonctionnalités</dt><dd>${chips(p.features)}</dd></div>` +
       `<div><dt>${p.stack.length ? "Stack" : "Livré"}</dt><dd>${chips(tagsOf(p))}</dd></div>`;
     $("#mFoot").innerHTML = (p.url
       ? `<a class="btn btn--primary" href="${p.url}" target="_blank" rel="noopener"><span>Voir le site</span>${arrow}</a><span class="note">${esc(host(p.url))}</span>`
-      : `<span class="note">${esc(p.status || "Projet client")} · code privé</span>`);
+      : `<a class="btn btn--primary" href="mailto:${MAIL}?subject=${encodeURIComponent("Démo du projet " + p.name)}"><span>Demander une démo</span>${arrow}</a><span class="note">${esc(p.status || "Projet client")} · code privé</span>`);
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     $(".modal__panel", modal).scrollTop = 0;
@@ -435,6 +437,96 @@
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
+
+  /* ---------------- souris : traînée + anneau ---------------- */
+  function initCursor() {
+    if (!finePointer || reduce) return;
+    const cur = document.createElement("div"), cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+    cur.className = "cur"; cv.className = "cur-tail";
+    cur.setAttribute("aria-hidden", "true"); cv.setAttribute("aria-hidden", "true");
+    cur.innerHTML = '<div class="cur__ring"><span>Voir le projet</span></div>';
+    document.body.append(cv, cur);
+    const LIFE = 380; /* durée de la traînée, en ms */
+    let pts = [], x = 0, y = 0, rx = 0, ry = 0, live = false, raf = 0, dpr = 1;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+    size(); addEventListener("resize", size);
+    const show = (on) => { live = on; cur.classList.toggle("is-live", on); cv.classList.toggle("is-live", on); };
+    const state = (el) => {
+      const text = el && el.closest("input, textarea, .term"), view = el && !text && el.closest(".card");
+      cur.classList.toggle("is-text", !!text);
+      cur.classList.toggle("is-view", !!view);
+      cur.classList.toggle("is-link", !text && !view && !!(el && el.closest("a, button, [role=button], .dom, .sat, .palette__list li")));
+    };
+    function frame(t) {
+      raf = 0;
+      rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
+      cur.style.transform = `translate(${rx}px, ${ry}px)`;
+      pts = pts.filter((p) => t - p.t < LIFE);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ctx.lineCap = "round";
+      for (let i = 1; i < pts.length; i++) {
+        const k = Math.max(0, 1 - (t - pts[i].t) / LIFE);
+        ctx.strokeStyle = `rgba(${Math.round(37 - 31 * k)}, ${Math.round(99 + 83 * k)}, ${Math.round(235 - 23 * k)}, ${k * 0.75})`;
+        ctx.lineWidth = 1 + 6 * k * (i / pts.length);
+        ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+      }
+      if (pts.length || Math.abs(x - rx) + Math.abs(y - ry) > 0.3) raf = requestAnimationFrame(frame);
+    }
+    const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") { show(false); return; }
+      x = e.clientX; y = e.clientY;
+      if (!live) { rx = x; ry = y; pts = []; show(true); }
+      pts.push({ x, y, t: performance.now() });
+      state(e.target instanceof Element ? e.target : null);
+      wake();
+    }, { passive: true });
+    addEventListener("scroll", () => { if (live) state(document.elementFromPoint(x, y)); }, { passive: true });
+    addEventListener("pointerdown", () => cur.classList.add("is-down"));
+    addEventListener("pointerup", () => cur.classList.remove("is-down"));
+    addEventListener("pointercancel", () => cur.classList.remove("is-down"));
+    document.documentElement.addEventListener("pointerleave", () => show(false));
+  }
+  initCursor();
+
+  /* ---------------- orbite (profil) ---------------- */
+  function initOrbit() {
+    const root = $("#orbit");
+    if (!root) return;
+    const rings = $$(".ring", root), doms = $$(".dom", root), names = doms.map((d) => d.dataset.dom);
+    let cur = 0, timer = 0, manual = false;
+    const set = (i) => {
+      cur = i;
+      rings.forEach((r) => r.classList.toggle("is-on", r.dataset.ring === names[i]));
+      doms.forEach((d, k) => { d.classList.toggle("is-on", k === i); $("button", d).setAttribute("aria-pressed", k === i); });
+    };
+    doms.forEach((d, i) => {
+      const pick = () => { manual = true; clearInterval(timer); set(i); }; /* la main passe au visiteur */
+      d.addEventListener("click", pick);
+      d.addEventListener("focusin", pick);
+      d.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") pick(); });
+    });
+    rings.forEach((r) => r.addEventListener("click", (e) => {
+      if (e.target.closest(".sat")) { manual = true; clearInterval(timer); set(names.indexOf(r.dataset.ring)); }
+    }));
+    set(0);
+    if (reduce) return;
+    if (finePointer) { /* légère inclinaison 3D vers la souris */
+      const sky = $(".orbit__sky", root);
+      root.addEventListener("pointermove", (e) => {
+        const b = root.getBoundingClientRect();
+        sky.style.setProperty("--ry", ((e.clientX - b.left) / b.width - 0.5) * 14 + "deg");
+        sky.style.setProperty("--rx", (0.5 - (e.clientY - b.top) / b.height) * 14 + "deg");
+      });
+      root.addEventListener("pointerleave", () => { sky.style.setProperty("--rx", "0deg"); sky.style.setProperty("--ry", "0deg"); });
+    }
+    new IntersectionObserver(([en]) => {
+      clearInterval(timer);
+      if (!manual && en.isIntersecting) timer = setInterval(() => set((cur + 1) % names.length), 3500);
+    }, { threshold: 0.3 }).observe(root);
+  }
+  initOrbit();
 
   /* ---------------- pipeline ---------------- */
   function initPipeline() {
